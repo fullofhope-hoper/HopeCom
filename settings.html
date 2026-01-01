@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Account Control - HopeCo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#F4CF50',
+                            dark: '#A6891E'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
+    </style>
+</head>
+
+<body class="bg-gray-950 text-gray-300 antialiased selection:bg-gold/30 min-h-screen">
+    <!-- Top Nav -->
+    <nav class="sticky top-0 z-50 bg-black/40 backdrop-blur-xl border-b border-white/5">
+        <div class="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <img src="/logo.png" class="h-10 w-10 object-contain" alt="Logo">
+                <div class="h-8 w-px bg-white/10 mx-2"></div>
+                <div>
+                    <h1 class="text-white font-black tracking-tight text-xl uppercase italic">Settings</h1>
+                    <p class="text-[10px] text-gold font-bold uppercase tracking-[0.2em]">Profile Authority</p>
+                </div>
+            </div>
+
+            <a href="/"
+                class="text-xs font-black text-gray-500 hover:text-white transition-all uppercase tracking-widest flex items-center gap-2 group">
+                <svg class="w-4 h-4 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                Return Home
+            </a>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-6 py-16">
+        <div class="space-y-12">
+            <!-- Header Section -->
+            <div class="flex items-center gap-8 animate-fade-in">
+                <div id="profile-avatar"
+                    class="w-24 h-24 bg-gold shadow-2xl shadow-gold/20 rounded-[2rem] flex items-center justify-center text-black text-4xl font-black italic border-4 border-white/10">
+                    --
+                </div>
+                <div>
+                    <h2 id="display-name" class="text-4xl font-black text-white uppercase tracking-tighter italic">
+                        Loading Identity...</h2>
+                    <p id="display-email" class="text-gray-500 font-bold uppercase tracking-[0.2em] text-xs">Connecting
+                        to node...</p>
+                    <div class="mt-4 flex gap-2">
+                        <span id="role-badge"
+                            class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[8px] font-black uppercase tracking-widest text-gold italic">Calculating
+                            Rank</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                <!-- Profile Controls -->
+                <div class="bg-gray-900/40 border border-white/5 p-10 rounded-[3rem] backdrop-blur-md animate-fade-in"
+                    style="animation-delay: 0.1s">
+                    <h3
+                        class="text-lg font-black text-white uppercase tracking-tighter mb-8 italic border-b border-white/5 pb-4">
+                        Biometric Data</h3>
+                    <form id="profile-form" class="space-y-6">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="space-y-2">
+                                <label class="text-[9px] font-black uppercase tracking-[0.2em] text-gray-500 ml-2">First
+                                    Name</label>
+                                <input type="text" id="first-name"
+                                    class="w-full bg-black/40 border border-white/5 rounded-2xl px-5 py-4 text-white focus:border-gold outline-none font-bold transition-all">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-[9px] font-black uppercase tracking-[0.2em] text-gray-500 ml-2">Last
+                                    Name</label>
+                                <input type="text" id="last-name"
+                                    class="w-full bg-black/40 border border-white/5 rounded-2xl px-5 py-4 text-white focus:border-gold outline-none font-bold transition-all">
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[9px] font-black uppercase tracking-[0.2em] text-gray-500 ml-2">Email
+                                Node</label>
+                            <input type="email" id="email"
+                                class="w-full bg-black/40 border border-white/5 rounded-2xl px-5 py-4 text-white focus:border-gold outline-none font-bold transition-all opacity-50 cursor-not-allowed"
+                                readonly>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[9px] font-black uppercase tracking-[0.2em] text-gray-500 ml-2">Encrypted
+                                Contact</label>
+                            <input type="tel" id="phone" placeholder="+1..."
+                                class="w-full bg-black/40 border border-white/5 rounded-2xl px-5 py-4 text-white focus:border-gold outline-none font-bold transition-all">
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-gold text-black py-5 rounded-2xl font-black uppercase tracking-[0.2em] text-xs hover:scale-[1.02] transition-all shadow-xl shadow-gold/10 italic">
+                            Commit Personal Data
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Security Matrix -->
+                <div class="space-y-8">
+                    <div class="bg-gray-900/40 border border-white/5 p-10 rounded-[3rem] backdrop-blur-md animate-fade-in"
+                        style="animation-delay: 0.2s">
+                        <h3
+                            class="text-lg font-black text-white uppercase tracking-tighter mb-8 italic border-b border-white/5 pb-4">
+                            Security Matrix</h3>
+                        <form id="password-form" class="space-y-6">
+                            <div class="space-y-2">
+                                <label
+                                    class="text-[9px] font-black uppercase tracking-[0.2em] text-gray-500 ml-2">Current
+                                    Cipher</label>
+                                <input type="password" id="current-password" required placeholder="••••••••"
+                                    class="w-full bg-black/40 border border-white/5 rounded-2xl px-5 py-4 text-white focus:border-gold outline-none font-bold transition-all">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-[9px] font-black uppercase tracking-[0.2em] text-gray-500 ml-2">New
+                                    Node Activation Key</label>
+                                <input type="password" id="new-password" required placeholder="••••••••"
+                                    class="w-full bg-black/40 border border-white/5 rounded-2xl px-5 py-4 text-white focus:border-gold outline-none font-bold transition-all">
+                            </div>
+                            <button type="submit"
+                                class="w-full bg-white/5 border border-white/10 text-white py-5 rounded-2xl font-black uppercase tracking-[0.2em] text-xs hover:bg-gold hover:text-black hover:border-gold transition-all italic">
+                                Renegotiate Security
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Danger Zone -->
+                    <div class="bg-red-950/20 border border-red-500/20 p-8 rounded-[3rem] animate-fade-in"
+                        style="animation-delay: 0.3s">
+                        <h4 class="text-red-500 font-black uppercase tracking-widest text-[10px] mb-2 italic">Extreme
+                            Warning</h4>
+                        <p class="text-xs text-gray-600 font-bold mb-6">Deauthorizing your account is permanent. All
+                            associated logic and data will be purged.</p>
+                        <button
+                            class="text-red-500 font-black uppercase tracking-widest text-[10px] hover:underline underline-offset-8">Initiate
+                            Account Purge</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script type="module">
+        import { getCurrentUser, isAuthenticated } from '/src/auth.js';
+
+        if (!isAuthenticated()) window.location.href = '/login.html';
+
+        const user = getCurrentUser();
+        const API_URL = 'http://localhost:3000/api';
+        const token = localStorage.getItem('hopeco_token');
+
+        function updateUI(userData) {
+            document.getElementById('display-email').textContent = userData.email;
+            document.getElementById('email').value = userData.email;
+            document.getElementById('first-name').value = userData.firstName || '';
+            document.getElementById('last-name').value = userData.lastName || '';
+            document.getElementById('phone').value = userData.phone || '';
+
+            const initial = (userData.firstName || userData.email || '?')[0].toUpperCase();
+            document.getElementById('profile-avatar').textContent = initial;
+
+            const fullName = userData.firstName && userData.lastName
+                ? `${userData.firstName} ${userData.lastName}`
+                : (userData.email.split('@')[0]);
+            document.getElementById('display-name').textContent = fullName;
+
+            const badge = document.getElementById('role-badge');
+            badge.textContent = userData.role === 'admin' ? 'Strategic Admin' : 'Authorized Personnel';
+        }
+
+        if (user) updateUI(user);
+
+        document.getElementById('profile-form').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const data = {
+                firstName: document.getElementById('first-name').value,
+                lastName: document.getElementById('last-name').value,
+                phone: document.getElementById('phone').value
+            };
+
+            const res = await fetch(`${API_URL}/profile`, {
+                method: 'PUT',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            });
+
+            if (res.ok) {
+                const updated = await res.json();
+                localStorage.setItem('hopeco_user', JSON.stringify(updated.user));
+                updateUI(updated.user);
+                alert('SUCCESS: Identity metrics updated.');
+            } else {
+                const errData = await res.json();
+                alert(`UPDATE FAILED: ${errData.error || 'System rejection.'}`);
+            }
+        });
+
+        document.getElementById('password-form').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const currentPassword = document.getElementById('current-password').value;
+            const newPassword = document.getElementById('new-password').value;
+
+            if (newPassword.length < 6) {
+                alert('CIPHER TOO WEAK (MIN 6)');
+                return;
+            }
+
+            const res = await fetch(`${API_URL}/profile/password`, {
+                method: 'PUT',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ currentPassword, newPassword })
+            });
+
+            if (res.ok) {
+                alert('SUCCESS: Security cipher updated.');
+                this.reset();
+            } else {
+                const errData = await res.json();
+                alert(`SECURITY FAILURE: ${errData.error || 'Cipher mismatch.'}`);
+            }
+        });
+    </script>
+</body>
+
+</html>
